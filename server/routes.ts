@@ -54,25 +54,21 @@ function getMockResponse(productType: string, input: any) {
   }
 }
 
-import { hashPassword } from "./auth";
-
 async function seedDatabase() {
   const usersList = await storage.getAllUsers();
   if (usersList.length === 0) {
     console.log("Seeding database...");
-    const adminPassword = await hashPassword("admin123");
     await storage.createUser({
       username: "admin@auction.com",
-      password: adminPassword,
+      password: "admin123",
       role: UserRole.ADMIN,
       language: "en",
       allowedProducts: [ProductType.VALUATION, ProductType.ENHANCER, ProductType.SIMILAR],
     });
 
-    const userPassword = await hashPassword("user123");
     await storage.createUser({
       username: "user@auction.com",
-      password: userPassword,
+      password: "user123",
       role: UserRole.USER,
       language: "nl",
       allowedProducts: [ProductType.VALUATION, ProductType.SIMILAR],
