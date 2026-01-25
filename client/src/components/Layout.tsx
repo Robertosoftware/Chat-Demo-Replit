@@ -16,25 +16,21 @@ export function Layout({ children }: { children: ReactNode }) {
 
   return (
     <div className="min-h-screen bg-background flex flex-col">
-      <header className="sticky top-0 z-50 w-full border-b border-border/50 bg-white/80 backdrop-blur-md">
+      <header className="sticky top-0 z-50 w-full border-b border-border/50 bg-primary/85 backdrop-blur-md">
         <div className="container mx-auto px-4 h-16 flex items-center justify-between">
           <div className="flex items-center gap-8">
-            <Link href="/" className="font-display text-2xl font-bold text-primary tracking-tight">
-              AuctionAI
+            <Link href="/" className="font-display text-2xl font-bold text-primary-foreground tracking-tight">
+              TBAuctions
             </Link>
             
             <nav className="hidden md:flex items-center gap-1">
-              <Link href="/">
-                <a className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${location === '/' ? 'bg-primary/10 text-primary' : 'text-muted-foreground hover:text-foreground'}`}>
-                  {t('products')}
-                </a>
+              <Link href="/" className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${location === '/' ? 'bg-accent/20 text-accent-foreground' : 'text-primary-foreground/80 hover:text-primary-foreground'}`}>
+                {t('products')}
               </Link>
               
               {user.role === 'admin' && (
-                <Link href="/admin">
-                  <a className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${location === '/admin' ? 'bg-primary/10 text-primary' : 'text-muted-foreground hover:text-foreground'}`}>
-                    {t('admin_dashboard')}
-                  </a>
+                <Link href="/admin" className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${location === '/admin' ? 'bg-accent/20 text-accent-foreground' : 'text-primary-foreground/80 hover:text-primary-foreground'}`}>
+                  {t('admin_dashboard')}
                 </Link>
               )}
             </nav>
@@ -42,11 +38,11 @@ export function Layout({ children }: { children: ReactNode }) {
 
           <div className="flex items-center gap-4">
             <div className="hidden sm:block text-right mr-2">
-              <p className="text-sm font-medium text-foreground">{user.username}</p>
-              <p className="text-xs text-muted-foreground capitalize">{user.role}</p>
+              <p className="text-sm font-medium text-primary-foreground">{user.username}</p>
+              <p className="text-xs text-primary-foreground/70 capitalize">{user.role}</p>
             </div>
             
-            <div className="h-8 w-[1px] bg-border mx-2 hidden sm:block" />
+            <div className="h-8 w-[1px] bg-primary-foreground/30 mx-2 hidden sm:block" />
             
             <LanguageSelector />
             
@@ -55,11 +51,24 @@ export function Layout({ children }: { children: ReactNode }) {
               size="icon" 
               onClick={() => logout()} 
               title={t('logout')}
-              className="text-muted-foreground hover:text-destructive hover:bg-destructive/10"
+              className="text-primary-foreground/80 hover:text-accent hover:bg-accent/10"
             >
               <LogOut className="w-5 h-5" />
             </Button>
           </div>
+        </div>
+        <div className="md:hidden border-t border-primary-foreground/10 px-4 py-2">
+          <nav className="flex items-center gap-2">
+            <Link href="/" className={`px-3 py-2 rounded-lg text-xs font-semibold transition-colors ${location === '/' ? 'bg-accent/20 text-accent-foreground' : 'text-primary-foreground/90 hover:text-primary-foreground'}`}>
+              {t('products')}
+            </Link>
+            
+            {user.role === 'admin' && (
+              <Link href="/admin" className={`px-3 py-2 rounded-lg text-xs font-semibold transition-colors ${location === '/admin' ? 'bg-accent/20 text-accent-foreground' : 'text-primary-foreground/90 hover:text-primary-foreground'}`}>
+                {t('admin_dashboard')}
+              </Link>
+            )}
+          </nav>
         </div>
       </header>
 

@@ -52,22 +52,21 @@ export default function Login() {
           <div className="mx-auto w-16 h-16 bg-primary rounded-2xl flex items-center justify-center shadow-xl shadow-primary/20 mb-6 rotate-3">
             <Gavel className="w-8 h-8 text-primary-foreground" />
           </div>
-          <h1 className="text-4xl font-display font-bold text-primary mb-2 tracking-tight">
-            AuctionAI
+          <h1 className="text-4xl font-display font-bold text-foreground mb-2 tracking-tight">
+            TBAuctions
           </h1>
           <p className="text-muted-foreground">
             {t('login_subtitle')}
           </p>
         </div>
 
-        <Card className="p-8 shadow-xl border-border/60 bg-white/80 backdrop-blur-sm">
+        <Card className="p-8 shadow-xl border-border/60 bg-card backdrop-blur-sm">
           <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
             <div className="space-y-2">
               <Label htmlFor="username">{t('username')}</Label>
               <Input
                 id="username"
                 {...form.register("username")}
-                className="bg-white"
                 placeholder="Enter your username"
               />
               {form.formState.errors.username && (
@@ -81,7 +80,6 @@ export default function Login() {
                 id="password"
                 type="password"
                 {...form.register("password")}
-                className="bg-white"
                 placeholder="••••••••"
               />
               {form.formState.errors.password && (

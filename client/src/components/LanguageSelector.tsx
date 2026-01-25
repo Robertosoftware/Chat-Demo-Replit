@@ -27,7 +27,7 @@ export function LanguageSelector() {
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-40">
-        {(Object.values(Language) as Array<keyof typeof Language>).map((lang) => (
+        {Object.values(Language).map((lang) => (
           <DropdownMenuItem
             key={lang}
             onClick={() => setLanguage(lang)}

@@ -1,7 +1,7 @@
 
 import { db, pool } from "./db";
 import { users, interactions, type User, type InsertUser, type Interaction, type InsertInteraction } from "@shared/schema";
-import { eq, desc } from "drizzle-orm";
+import { eq, desc, and } from "drizzle-orm";
 import session from "express-session";
 import connectPg from "connect-pg-simple";
 
@@ -18,6 +18,7 @@ export interface IStorage {
   // Interaction operations
   createInteraction(interaction: InsertInteraction): Promise<Interaction>;
   getUserInteractions(userId: number, limit?: number): Promise<Interaction[]>;
+  deleteUserInteraction(userId: number, interactionId: number): Promise<boolean>;
   sessionStore: session.Store;
 }
 
@@ -57,12 +58,19 @@ export class DatabaseStorage implements IStorage {
     return result;
   }
 
-  async getUserInteractions(userId: number, limit: number = 5): Promise<Interaction[]> {
+  async getUserInteractions(userId: number, limit: number = 20): Promise<Interaction[]> {
     return await db.select()
       .from(interactions)
       .where(eq(interactions.userId, userId))
       .orderBy(desc(interactions.createdAt))
       .limit(limit);
+  }
+
+  async deleteUserInteraction(userId: number, interactionId: number): Promise<boolean> {
+    const deleted = await db.delete(interactions)
+      .where(and(eq(interactions.userId, userId), eq(interactions.id, interactionId)))
+      .returning({ id: interactions.id });
+    return deleted.length > 0;
   }
 }
 

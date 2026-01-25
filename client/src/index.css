@@ -5,27 +5,27 @@
 @tailwind utilities;
 
 :root {
-  /* Elegant, trustworthy palette */
-  --background: 210 40% 98%;
-  --foreground: 222 47% 11%;
+  /* TBAuctions brand palette */
+  --background: 0 0% 98%; /* Light background */
+  --foreground: 321 100% 7%; /* #260019 text */
 
-  /* Deep Royal Blue Primary */
-  --primary: 224 64% 33%;
-  --primary-foreground: 210 40% 98%;
+  /* #260019 Primary */
+  --primary: 321 100% 7%; /* #260019 */
+  --primary-foreground: 0 0% 100%;
 
-  /* Soft Gold Accent */
-  --accent: 35 92% 56%;
-  --accent-foreground: 222 47% 11%;
+  /* Sage Green Accent */
+  --accent: 156 100% 15%; /* Darker sage green for better contrast with white text */
+  --accent-foreground: 0 0% 100%; /* Black text for contrast */
 
-  --muted: 214 32% 91%;
-  --muted-foreground: 215 16% 47%;
+  --muted: 0 0% 90%; /* Light Grey */
+  --muted-foreground: 321 20% 40%; /* Muted #260019 */
 
-  --card: 0 0% 100%;
-  --card-foreground: 222 47% 11%;
+  --card: 0 0% 100%; /* White cards */
+  --card-foreground: 321 100% 10%; /* #260019 text */
 
-  --border: 214 32% 91%;
-  --input: 214 32% 91%;
-  --ring: 224 64% 33%;
+  --border: 0 0% 90%; /* Light Grey */
+  --input: 0 0% 90%;
+  --ring: 321 100% 15%; /* #260019 */
 
   --radius: 0.75rem;
 

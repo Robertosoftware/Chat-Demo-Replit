@@ -130,26 +130,26 @@ export default function Admin() {
               </DialogHeader>
               <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
                 <div className="space-y-2">
-                  <Label>Username</Label>
-                  <Input {...form.register("username")} disabled={!!editingUser} />
+                  <Label htmlFor="admin-username">Username</Label>
+                  <Input id="admin-username" {...form.register("username")} disabled={!!editingUser} />
                   {form.formState.errors.username && <p className="text-xs text-destructive">{form.formState.errors.username.message}</p>}
                 </div>
                 
                 <div className="space-y-2">
-                  <Label>{editingUser ? "New Password (Optional)" : "Password"}</Label>
-                  <Input type="password" {...form.register("password")} />
+                  <Label htmlFor="admin-password">{editingUser ? "New Password (Optional)" : "Password"}</Label>
+                  <Input id="admin-password" type="password" {...form.register("password")} />
                   {form.formState.errors.password && <p className="text-xs text-destructive">{form.formState.errors.password.message}</p>}
                 </div>
 
                 <div className="grid grid-cols-2 gap-4">
                   <div className="space-y-2">
-                    <Label>{t('role')}</Label>
+                    <Label htmlFor="admin-role">{t('role')}</Label>
                     <Controller
                       control={form.control}
                       name="role"
                       render={({ field }) => (
                         <Select onValueChange={field.onChange} defaultValue={field.value}>
-                          <SelectTrigger>
+                          <SelectTrigger id="admin-role">
                             <SelectValue />
                           </SelectTrigger>
                           <SelectContent>
@@ -161,13 +161,13 @@ export default function Admin() {
                     />
                   </div>
                   <div className="space-y-2">
-                    <Label>Language</Label>
+                    <Label htmlFor="admin-language">Language</Label>
                     <Controller
                       control={form.control}
                       name="language"
                       render={({ field }) => (
                         <Select onValueChange={field.onChange} defaultValue={field.value}>
-                          <SelectTrigger>
+                          <SelectTrigger id="admin-language">
                             <SelectValue />
                           </SelectTrigger>
                           <SelectContent>
@@ -223,7 +223,7 @@ export default function Admin() {
 
         <div className="bg-white rounded-xl border border-border shadow-sm overflow-hidden">
           <Table>
-            <TableHeader className="bg-muted/30">
+            <TableHeader className="bg-card/30">
               <TableRow>
                 <TableHead>{t('username')}</TableHead>
                 <TableHead>{t('role')}</TableHead>
@@ -253,7 +253,7 @@ export default function Admin() {
                   <TableCell>
                     <div className="flex gap-1 flex-wrap">
                       {(u.allowedProducts as string[]).map(p => (
-                        <span key={p} className="px-2 py-0.5 bg-accent/10 text-accent-foreground text-xs rounded border border-accent/20 capitalize">
+                        <span key={p} className="px-2 py-0.5 bg-accent text-accent-foreground text-xs rounded border border-accent capitalize">
                           {p}
                         </span>
                       ))}

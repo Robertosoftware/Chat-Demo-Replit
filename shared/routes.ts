@@ -100,6 +100,15 @@ export const api = {
         400: errorSchemas.validation,
       },
     },
+    delete: {
+      method: 'DELETE' as const,
+      path: '/api/interactions/:id',
+      responses: {
+        204: z.void(),
+        401: errorSchemas.unauthorized,
+        404: errorSchemas.notFound,
+      },
+    },
   }
 };
 
@@ -114,3 +123,6 @@ export function buildUrl(path: string, params?: Record<string, string | number>)
   }
   return url;
 }
+
+export type LoginRequest = z.infer<typeof api.auth.login.input>;
+export type InteractionInput = z.infer<typeof api.interactions.create.input>;

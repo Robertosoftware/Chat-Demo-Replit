@@ -41,7 +41,7 @@ function getMockResponse(productType: string, input: any) {
           },
           {
             id: "NL-TR-00201",
-            platform: "External",
+            platform: "External platform",
             imageUrl: "https://placehold.co/100x100?text=JD+6110R",
             brand: "John Deere",
             model: "6110R",
@@ -114,7 +114,7 @@ export async function registerRoutes(httpServer: Server, app: Express): Promise<
         return res.status(401).json({ message: "Unauthorized" });
     }
 
-    const targetUserId = parseInt(req.params.id);
+    const targetUserId = parseInt(req.params.id as string);
     
     // Allow users to update their own language/settings, but admins to update everything
     if (req.user.id !== targetUserId && req.user.role !== UserRole.ADMIN) {
@@ -151,7 +151,7 @@ export async function registerRoutes(httpServer: Server, app: Express): Promise<
       const input = api.interactions.create.input.parse(req.body);
       
       // Check permission
-      if (!req.user.allowedProducts?.includes(input.productType)) {
+      if (!(req.user.allowedProducts as string[])?.includes(input.productType)) {
         return res.status(403).json({ message: "Product access denied" });
       }
 
@@ -169,6 +169,20 @@ export async function registerRoutes(httpServer: Server, app: Express): Promise<
     } catch (e) {
       res.status(400).json(e);
     }
+  });
+
+  app.delete(api.interactions.delete.path, async (req, res) => {
+    if (!req.isAuthenticated()) return res.sendStatus(401);
+    const interactionId = Number(req.params.id);
+    if (!Number.isFinite(interactionId)) {
+      return res.status(400).json({ message: "Invalid interaction id" });
+    }
+
+    const deleted = await storage.deleteUserInteraction(req.user.id, interactionId);
+    if (!deleted) {
+      return res.status(404).json({ message: "Interaction not found" });
+    }
+    res.sendStatus(204);
   });
 
   return httpServer;

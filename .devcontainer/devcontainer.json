@@ -1,0 +1,14 @@
+{
+  "name": "chat-demo",
+  "dockerComposeFile": [
+    "../docker-compose.yml"
+  ],
+  "service": "app",
+  "workspaceFolder": "/workspaces/Chat-Demo-Replit",
+  "forwardPorts": [5000],
+  "postCreateCommand": "npm install",
+  "remoteEnv": {
+    "PORT": "5000",
+    "DATABASE_URL": "postgres://postgres:postgres@db:5432/postgres"
+  }
+}

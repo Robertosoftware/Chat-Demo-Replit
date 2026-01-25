@@ -29,3 +29,18 @@ export function useCreateInteraction() {
     },
   });
 }
+
+export function useDeleteInteraction() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: async (interactionId: number) => {
+      const res = await fetch(api.interactions.delete.path.replace(":id", String(interactionId)), {
+        method: api.interactions.delete.method,
+      });
+      if (!res.ok) throw new Error("Failed to delete interaction");
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: [api.interactions.list.path] });
+    },
+  });
+}

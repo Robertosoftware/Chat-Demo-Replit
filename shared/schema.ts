@@ -28,7 +28,7 @@ export const users = pgTable("users", {
   password: text("password").notNull(),
   role: text("role").notNull().default(UserRole.USER),
   language: text("language").notNull().default(Language.EN),
-  allowedProducts: jsonb("allowed_products").$type<string[]>().default([]),
+  allowedProducts: jsonb("allowed_products").default([]),
   createdAt: timestamp("created_at").defaultNow(),
 });
 
