@@ -27,13 +27,12 @@ export default function ProductChat() {
   const [imageDataUrl, setImageDataUrl] = useState<string | null>(null);
   const [imageError, setImageError] = useState<string | null>(null);
   const [selectedInteractionId, setSelectedInteractionId] = useState<number | null>(null);
+  const [currentInteractionId, setCurrentInteractionId] = useState<number | null>(null);
   const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);
   const [interactionToDelete, setInteractionToDelete] = useState<number | null>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
-  const productType = type as keyof typeof ProductType;
-  
   // Redirect if invalid product or no access
   useEffect(() => {
     if (!user) return;
@@ -45,18 +44,31 @@ export default function ProductChat() {
     }
   }, [type, user, setLocation]);
 
-  const filteredInteractions = interactions?.filter(i => i.productType === type) || [];
-  const orderedProductInteractions = filteredInteractions.slice().reverse();
   const selectedInteraction = interactions?.find((item) => item.id === selectedInteractionId) || null;
-  const chatInteractions = selectedInteraction ? [selectedInteraction] : orderedProductInteractions;
+  const currentInteraction = interactions?.find((item) => item.id === currentInteractionId) || null;
+  const chatInteractions = selectedInteraction ? [selectedInteraction] : (currentInteraction ? [currentInteraction] : []);
   const historyInteractions = interactions || [];
 
   useEffect(() => {
     const query = location.split("?")[1];
     const idParam = query ? new URLSearchParams(query).get("interaction") : null;
     const parsedId = idParam ? Number(idParam) : NaN;
-    setSelectedInteractionId(Number.isFinite(parsedId) ? parsedId : null);
-  }, [location]);
+    const nextSelectedId = Number.isFinite(parsedId) ? parsedId : null;
+
+    setSelectedInteractionId(nextSelectedId);
+    if (nextSelectedId) {
+      setCurrentInteractionId(null);
+      setInput("");
+      setImageDataUrl(null);
+      setImageError(null);
+      return;
+    }
+
+    setCurrentInteractionId(null);
+    setInput("");
+    setImageDataUrl(null);
+    setImageError(null);
+  }, [location, type]);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -68,15 +80,21 @@ export default function ProductChat() {
     }
     if (!input.trim() && !imageDataUrl) return;
 
+    if (selectedInteractionId) {
+      clearSelectedInteraction();
+    }
+
     createInteraction({
       productType: type!,
       textInput: input.trim() ? input : undefined,
       imageUrl: imageDataUrl || undefined,
     }, {
-      onSuccess: () => {
+      onSuccess: (created) => {
         setInput("");
         setImageDataUrl(null);
         setImageError(null);
+        setSelectedInteractionId(null);
+        setCurrentInteractionId(created.id);
         // Scroll to bottom handled by effect
       }
     });
@@ -117,6 +135,8 @@ export default function ProductChat() {
   };
 
   const handleHistoryClick = (interactionId: number, product: string) => {
+    setCurrentInteractionId(null);
+    setSelectedInteractionId(interactionId);
     setLocation(`/product/${product}?interaction=${interactionId}`);
   };
 
@@ -131,6 +151,9 @@ export default function ProductChat() {
         onSuccess: () => {
           if (interactionToDelete === selectedInteractionId) {
             clearSelectedInteraction();
+          }
+          if (interactionToDelete === currentInteractionId) {
+            setCurrentInteractionId(null);
           }
           setDeleteDialogOpen(false);
           setInteractionToDelete(null);
