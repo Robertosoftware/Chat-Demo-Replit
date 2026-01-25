@@ -1,0 +1,172 @@
+Build a responsive, chat-style web app with the following product specifications. Focus only on product behavior, UX, and functional requirements (no tech stack details).
+
+⸻
+
+Purpose
+
+Create a lightweight web app that allows auction staff to upload images and text of lots and use AI-powered tools to enhance lot quality, estimate value ranges, and find similar historical lots. The app must be easy to use, mobile-friendly, multilingual, and remember recent interactions.
+
+⸻
+
+Supported languages
+
+The app must fully support the following UI languages:
+	•	English (EN)
+	•	Dutch (NL)
+	•	Swedish (SW)
+	•	Danish (DA)
+
+All labels, buttons, messages, errors, and product names must be translated. Users can switch language at any time, and their preference is remembered.
+
+⸻
+
+User roles
+
+Regular user
+	•	Log in and stay logged in with a “remember me” option
+	•	Access only the products assigned to them
+	•	Upload images and text
+	•	View and reopen their last 5 interactions
+	•	Change UI language
+
+Admin
+	•	All regular user capabilities
+	•	Create and manage users
+	•	Assign which products each user can access
+	•	Reset passwords and deactivate users
+
+⸻
+
+Core app structure
+
+Login
+	•	Email + password
+	•	“Remember me” option
+	•	Language selector available on login screen
+
+Landing page
+	•	Displays clickable product cards/icons
+	•	Only products the user has access to are visible
+	•	Clean, simple layout optimized for desktop and mobile
+
+Chat-style product interface
+	•	Each product opens in a ChatGPT-like UI
+	•	Conversation shows:
+	•	User input (image + text)
+	•	Product response
+	•	Clear loading states while processing
+	•	Right-side or collapsible panel showing last 5 interactions
+	•	Clicking a past interaction reopens it
+
+⸻
+
+Products
+
+1. Predictive Lot Value
+
+Goal
+Estimate the relative value of a lot based on image and text.
+
+Inputs
+	•	Required: image upload or camera capture
+	•	Optional: text description (brand, model, year, usage, condition, country)
+
+Outputs
+	•	Value category: High, Middle, or Low
+	•	Optional numeric estimate (e.g. EUR)
+	•	Short reasoning (maximum 25 words)
+
+Mock behavior (initial stage)
+	•	Always returns a mock result for John Deere tractors in the Netherlands
+
+Example output
+	•	Category: High
+	•	Estimated value: €34,500
+	•	Reasoning: “Low hours, full service history and recent major service.”
+
+⸻
+
+2. Lot Quality Enhancer
+
+Goal
+Generate a polished, market-ready lot description.
+
+Inputs
+	•	Required: image upload
+	•	Required: raw text description
+	•	Optional structured fields (brand, model, year, usage, accessories)
+
+Outputs
+	•	A clear, professional description (2–4 sentences)
+	•	Uses only provided information (no invented details)
+	•	Suitable for direct use in auction listings
+
+Example output
+
+John Deere 6150R (2018) with 1,200 hours. Excellent condition with full service history and recently fitted new tyres. Includes loader bracket and PTO. Ready for immediate fieldwork.
+
+⸻
+
+3. Similar Lots
+
+Goal
+Show up to 3 historically similar lots based on image and optional text.
+
+Inputs
+	•	Required: image upload or camera capture
+	•	Optional: text description
+
+Outputs (per similar lot)
+	•	Lot ID
+	•	Platform sold/listed
+	•	Image URL (rendered as thumbnail)
+	•	Brand
+	•	Model
+	•	Usage (e.g. hours)
+
+Mock behavior (initial stage)
+	•	Returns mock results for John Deere tractors in the Netherlands
+
+Example output
+	1.	NL-TR-00123 — TBAuctions — John Deere 6150R — 1,200 hrs
+	2.	NL-TR-00097 — TBAuctions — John Deere 6120M — 1,400 hrs
+	3.	NL-TR-00201 — External platform — John Deere 6110R — 2,000 hrs
+
+⸻
+
+Interaction history
+	•	The app must always display at least the last 5 interactions
+	•	Each interaction shows:
+	•	Product used
+	•	Timestamp
+	•	Short preview
+	•	Image thumbnail (if present)
+	•	Clicking an interaction reloads it in the chat view
+	•	Users can delete their own interaction history
+
+⸻
+
+Admin board
+	•	Create users with email and temporary password
+	•	Assign product access per user (Predictive, Quality, Similar)
+	•	Reset passwords
+	•	Deactivate users
+	•	View basic audit actions (user created, access changed)
+
+⸻
+
+UX & quality requirements
+	•	Fully responsive (desktop, tablet, mobile)
+	•	Mobile supports camera input
+	•	Clear validation for image size/type
+	•	Friendly, localized error messages
+	•	Accessible (keyboard navigation, readable contrast)
+	•	Clean, simple, ChatGPT-inspired interface focused on clarity
+
+⸻
+
+Data & privacy expectations
+	•	Uploaded images and text are private per user
+	•	Users can delete their own data
+	•	No personal data shown in product outputs
+	•	Mock mode used initially; real API integration planned later
